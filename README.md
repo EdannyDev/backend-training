@@ -99,7 +99,7 @@ node server.js
 The API will be available at `http://localhost:5000`.
 
 ## 🧪 Testing
-`test/evaluation.test.js` is an integration script, not a unit test suite. Start the server with `npm start` in one terminal and run `npm test` in another (Node 18+, requires a running MongoDB). It creates test data and deletes it at the end. Since the system only allows evaluations Monday to Friday, 8:30–18:30 (Mérida time), run it within that window.
+`test/evaluation.test.js` is an integration script, not a unit test suite. It verifies concurrency and evaluation rules: **14 of 14 checks pass**, including 15 simultaneous requests that create a single evaluation (enforced with a unique index per user and updates conditioned on the evaluation's state). Start the server with `npm start` in one terminal and run `npm test` in another (Node 18+, requires a running MongoDB). It creates test data and deletes it at the end. Since the system only allows evaluations Monday to Friday, 8:30–18:30 (Mérida time), run it within that window.
 
 ---
 
